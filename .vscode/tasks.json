@@ -1,0 +1,54 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Install dependencies",
+			"type": "shell",
+			"command": "npm install",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run Vite dev server",
+			"type": "shell",
+			"command": "npm run dev -- --host 0.0.0.0",
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Inspect git repository",
+			"type": "shell",
+			"command": "git status --short --branch; git remote -v; git log -1 --oneline",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Commit and push portfolio",
+			"type": "shell",
+			"command": "git add .; git commit -m \"Initial portfolio application\" -m \"Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\"; git remote add origin https://github.com/vermaayush84300-alt/portfolio.git; git push -u origin master",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Commit and push portfolio",
+			"type": "shell",
+			"command": "git add .; git commit -m 'Initial portfolio application' -m 'Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>'; git remote add origin https://github.com/vermaayush84300-alt/portfolio.git; git push -u origin master",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Commit and push portfolio",
+			"type": "shell",
+			"command": "git add .; git reset .gitmessage; git commit -F .gitmessage; git remote add origin https://github.com/vermaayush84300-alt/portfolio.git; git push -u origin master; Remove-Item .gitmessage",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Publish portfolio repository",
+			"type": "shell",
+			"command": "git add .; git reset .gitmessage; git commit -F .gitmessage; git remote add origin https://github.com/vermaayush84300-alt/portfolio.git; git push -u origin master; Remove-Item .gitmessage",
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
