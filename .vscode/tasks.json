@@ -63,6 +63,13 @@
 			"command": "git add .vscode/tasks.json; git commit -F .gitmessage; git push; Remove-Item .gitmessage",
 			"isBackground": false,
 			"problemMatcher": []
+		},
+		{
+			"label": "Push code to main branch",
+			"type": "shell",
+			"command": "git add .vscode/tasks.json; git commit -m 'Clean up repository tasks' -m 'Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>'; git branch -M main; git push -u origin main",
+			"isBackground": false,
+			"problemMatcher": []
 		}
 	]
 }
