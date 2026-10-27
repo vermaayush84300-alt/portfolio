@@ -1,18 +1,17 @@
-# 🌌 Ayush Kumar — Frontend & React Developer Portfolio
+# Ayush Kumar — Frontend & React Developer Portfolio
 
-A modern, high-performance, interactive personal portfolio web application built with **React 18 + Vite**, dynamic background themes, particle canvas animation, interactive skill search & filtering, project highlights, verified certificate lightbox modal, and responsive mobile-first design.
+A modern, high-performance, interactive personal portfolio web application built with **React 18 + Vite**, a graphite geometric background, switchable color themes, interactive skill search & filtering, project highlights, verified certificate lightbox modal, and responsive mobile-first design.
 
 ---
 
 ## 🌟 Features
 
-- **🎨 5 Interactive Background Aesthetics (Live Theme Switcher)**:
-  - 🌌 **Cosmic Nebula**: Sapphire deep blue, cosmic purple glows, floating starry particle mesh.
-  - ⚡ **Cyber Grid**: Dark cyberpunk matrix with golden amber and emerald laser accents.
-  - 🌿 **Emerald Aurora**: Deep teal aurora with fluid northern-lights glow.
-  - 🌅 **Synthwave Sunset**: Retro neon twilight with magenta and warm orange vectors.
-  - 🖤 **Minimal Obsidian**: Monochrome carbon with clean sky-blue highlights.
-- **✨ Animated Particle Canvas Engine**: Real-time canvas physics with theme-adaptive particle clusters and node linking.
+- **🎨 Graphite Background + 5 Professional Color Themes (live switcher)**:
+  - 🏆 **Executive Gold** (default): champagne gold on graphite black with silver highlights.
+  - 💼 **Corporate Sapphire**: trustworthy blue, ideal for IT services and product companies.
+  - 📈 **Capital Emerald**: confident green for finance, consulting and analytics roles.
+  - 🎓 **Campus Ruby**: warm crimson that stands out in college and placement portals.
+  - ⚪ **Pure Titanium**: minimal monochrome silver.
 - **⚡ Dynamic Hero**:
   - Live animated role rotator (*Frontend Developer*, *React.js Specialist*, *UI/UX Rebuilder*, *Web Application Engineer*, *C++ & DSA Enthusiast*).
   - Live pulse status badge for availability.
