@@ -108,7 +108,7 @@ function ProjectDetailModal({ project, onClose }) {
 }
 
 /**
- * Featured Projects section showcasing StartupPilot AI and AgriSentinel.
+ * Featured projects from the portfolio resume.
  */
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -119,8 +119,8 @@ export default function Projects() {
         <Reveal>
           <SectionHeading
             eyebrow="// 03 · FEATURED PROJECTS"
-            title="Flagship intelligent platforms engineered end-to-end."
-            subtitle="Two primary full-stack AI systems combining Python and FastAPI backends, machine learning and geospatial pipelines, and modern React/Next.js interfaces."
+            title="Three projects across AI, geospatial data, and web development."
+            subtitle="Explore the modules, technology stacks, and live demos for each project."
           />
         </Reveal>
 

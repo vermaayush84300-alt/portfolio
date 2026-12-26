@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Bot, Send, X } from "lucide-react";
-import { PROFILE, RESUME_URL } from "../data/portfolioData";
+import { ACHIEVEMENTS, CERTIFICATES, EDUCATION, PROFILE, PROJECTS, RESUME_URL, SKILL_CATEGORIES } from "../data/portfolioData";
 
 const QUICK_PROMPTS = [
   "Show me your projects",
@@ -9,108 +9,77 @@ const QUICK_PROMPTS = [
   "How can I contact you?",
 ];
 
+function projectReply(project) {
+  const links = [{ label: "Live Demo", href: project.live }];
+  if (project.github) links.push({ label: "GitHub Repository", href: project.github });
+  links.push({ label: "View Projects", href: "#projects" });
+  return { text: project.name + "\n\n" + project.summary, links, scrollTo: "projects" };
+}
+
 function buildBotReply(rawText) {
   const text = rawText.toLowerCase().trim();
-
-  if (text.includes("startuppilot") || text.includes("startup")) {
-    return {
-      text: "StartupPilot AI — AI-Powered Startup Planning Platform\n\nTransforms startup ideas into structured business plans using specialized multi-agent workflows (market research, competitor analysis, financial planning, and business risk assessment) with a Python/FastAPI backend and Next.js dashboard.",
-      links: [
-        { label: "Live Demo", href: "https://backend-ashen-one-tavu743kdx.vercel.app/" },
-        { label: "GitHub Repo", href: "https://github.com/vermaayush84300-alt/venturepilotAi" },
-        { label: "Inspect in Projects", href: "#projects" },
-      ],
-      scrollTo: "projects",
-    };
-  }
-
-  if (
-    text.includes("agrisentinel") ||
-    text.includes("agri") ||
-    text.includes("drought") ||
-    text.includes("sentinel")
-  ) {
-    return {
-      text: "AgriSentinel — AI-Powered Smart Agriculture Monitoring System\n\nSatellite-based crop health platform built with Sentinel-2 imagery, Google Earth Engine, Python, FastAPI, and React.js. Includes an integrated Drought and Vegetation Stress Detection module for monitoring agricultural stress signals.",
-      links: [
-        { label: "Live Demo", href: "https://agri-sentinel-peach.vercel.app/" },
-        { label: "GitHub Repo", href: "https://github.com/vermaayush84300-alt/AgriSentinel" },
-        { label: "Inspect in Projects", href: "#projects" },
-      ],
-      scrollTo: "projects",
-    };
-  }
-
+  const project = PROJECTS.find((item) =>
+    text.includes(item.id.replace("-ai", ""))
+  );
+  if (project) return projectReply(project);
   if (/\b(project|projects|work|built|portfolio)\b/.test(text)) {
     return {
-      text: "Ayush's two flagship platforms:\n\n1. StartupPilot AI — Multi-agent startup planning platform (Python, FastAPI, Next.js).\n2. AgriSentinel — Smart agriculture monitoring system using Sentinel-2 & Google Earth Engine (with an integrated Drought & Vegetation Stress Detection module), Python, FastAPI, and React.js.",
-      links: [
-        { label: "StartupPilot Live", href: "https://backend-ashen-one-tavu743kdx.vercel.app/" },
-        { label: "AgriSentinel Live", href: "https://agri-sentinel-peach.vercel.app/" },
-        { label: "View Projects", href: "#projects" },
-      ],
+      text: PROJECTS.map((item) => item.name + " — " + item.subtitle).join("\n\n"),
+      links: [{ label: "View Projects", href: "#projects" }],
       scrollTo: "projects",
     };
   }
-
-  if (/\b(skill|skills|tech|stack|ai|ml|python|fastapi|react|next)\b/.test(text)) {
-    return {
-      text: "Technical Stack:\n\n• Languages: Python, C++ (DSA, OOP), C, JavaScript, SQL\n• AI/ML & Data: PyTorch, Scikit-learn, OpenCV, Google Earth Engine, Sentinel-2, NumPy, Pandas, Matplotlib, Power BI\n• Backend: FastAPI, Node.js, Express.js, RESTful APIs, MongoDB, MySQL\n• Frontend: React.js, Next.js, HTML5, CSS3, Tailwind CSS\n• Tools: Git, GitHub, GCP, VS Code, Postman, Jupyter, Colab",
-      scrollTo: "skills",
-    };
+  if (/\b(resume|cv|download|pdf)\b/.test(text)) {
+    return { text: "Download Ayush Kumar's resume below.", links: [{ label: "Resume PDF", href: RESUME_URL }] };
   }
-
-  if (/\b(education|college|abes|cgpa|ygpa|btech|degree)\b/.test(text)) {
+  if (/\b(education|college|abes|cgpa|ygpa|degree)\b/.test(text)) {
     return {
-      text: "Education:\n\n• B.Tech in Computer Science & Engineering (AI & ML) — ABES Engineering College, AKTU, Ghaziabad (2025–2029 Expected)\n• CGPA: 9.2 / 10.0 (1st Year YGPA: 9.31, 46/46 Credits)\n• Coursework: DSA in C++, OOP, DBMS, Linear Algebra, Probability & Statistics, Machine Learning Foundations, Discrete Mathematics.",
+      text: EDUCATION.map((entry) => entry.degree + "\n" + entry.school + "\n" + entry.status).join("\n\n"),
+      links: [{ label: "Education", href: "#education" }],
       scrollTo: "education",
     };
   }
-
-  if (/\b(research|cert|certificate|achievement|leetcode|codechef|aws|infosys|power\s?bi)\b/.test(text)) {
+  if (/\b(achievement|achievements|cert|certificate|hackathon|leetcode|codechef|campus)\b/.test(text)) {
     return {
-      text: "Research & Credentials:\n\n• Applied AI/ML focus in Satellite Drought/Vegetation Stress Analysis (within AgriSentinel) and Multi-Agent Orchestration (StartupPilot AI).\n• Competitive Programming: 100+ C++ DSA problems solved across CodeChef & LeetCode (50 Days Badge).\n• Verified Certificates: AWS Academy ML Foundations, Google AI & Prompt Essentials (Coursera), Microsoft Power BI Data Analyst PL-300, Infosys Springboard C++, TCS iON Career Edge & AI/Cybersecurity, PW Skills React & Antigravity, Campuscrew QuizOff.",
-      scrollTo: "research",
+      text: ACHIEVEMENTS.map((item) => item.title + " — " + item.detail).join("\n\n") +
+        "\n\nCertifications: " + CERTIFICATES.map((item) => item.title).join(", "),
+      links: [{ label: "Achievements", href: "#achievements" }],
+      scrollTo: "achievements",
     };
   }
-
-  if (/\b(resume|cv|download|pdf)\b/.test(text)) {
+  if (/\b(skill|skills|tech|stack|ai|ml|python|fastapi|react|next)\b/.test(text)) {
     return {
-      text: "You can download Ayush Kumar's resume directly below.",
-      links: [{ label: "Download Resume PDF", href: RESUME_URL }],
+      text: SKILL_CATEGORIES.map((item) => item.title + ": " + item.items.join(", ")).join("\n\n"),
+      links: [{ label: "Technical Skills", href: "#skills" }],
+      scrollTo: "skills",
     };
   }
-
   if (/\b(contact|email|phone|linkedin|github|hire|intern|internship|reach)\b/.test(text)) {
     return {
-      text: `Contact & Availability:\n\n• Status: ${PROFILE.availability}\n• Email: ${PROFILE.email}\n• Phone: ${PROFILE.phone}\n• Location: ${PROFILE.location}`,
+      text: "Availability: " + PROFILE.availability + "\nEmail: " + PROFILE.email +
+        "\nPhone: " + PROFILE.phone + "\nLocation: " + PROFILE.location,
       links: [
-        { label: "Send Email", href: `mailto:${PROFILE.email}` },
+        { label: "Send Email", href: "mailto:" + PROFILE.email },
         { label: "LinkedIn", href: PROFILE.linkedin },
         { label: "GitHub", href: PROFILE.github },
       ],
       scrollTo: "contact",
     };
   }
-
   return {
-    text: "I'm Ayush AI, assistant for Ayush Kumar (AI/ML & Full-Stack Developer, B.Tech CSE at ABES Engineering College, 9.2 CGPA).\n\nAsk me about StartupPilot AI, AgriSentinel, technical skills, education, certifications, or how to get in touch.",
-    links: [
-      { label: "Explore Projects", href: "#projects" },
-      { label: "Technical Skills", href: "#skills" },
-    ],
+    text: "I'm Ayush AI. Ask me about projects, skills, education, achievements, or contact details.",
+    links: [{ label: "Explore Projects", href: "#projects" }, { label: "Technical Skills", href: "#skills" }],
   };
 }
 
 /**
- * Preserved portfolio assistant chatbot updated to Midnight Graphite — Champagne Gold
- * and Ayush's current AI/ML & Full-Stack resume.
+ * Portfolio assistant using the same content as the page sections.
  */
 export default function ChatBot({ open, onOpenChange, onNavigate }) {
   const [messages, setMessages] = useState([
     {
       role: "bot",
-      text: "Hi! I'm Ayush AI. Ask me about StartupPilot AI, AgriSentinel, AI/ML skills, academics, or how to connect.",
+      text: "Hi! I'm Ayush AI. Ask me about OpenCrewBot 2.0, StartupPilot AI, AgriSentinel, skills, academics, or how to connect.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -151,7 +120,7 @@ export default function ChatBot({ open, onOpenChange, onNavigate }) {
         onClick={() => onOpenChange(!open)}
         aria-label={open ? "Close Ayush AI" : "Open Ayush AI"}
       >
-        <Bot size={18} style={{ color: "var(--accent-gold)" }} />
+        <Bot size={18} style={{ color: "var(--accent-plum)" }} />
         <span>{open ? "Close Assistant" : "Ask Ayush AI"}</span>
       </button>
 
@@ -159,7 +128,7 @@ export default function ChatBot({ open, onOpenChange, onNavigate }) {
         <div className="chatbot-panel" role="dialog" aria-label="Ayush AI portfolio assistant">
           <div className="chatbot-panel__header">
             <div className="chatbot-panel__title">
-              <Bot size={20} style={{ color: "var(--accent-gold)" }} />
+              <Bot size={20} style={{ color: "var(--accent-plum)" }} />
               <div>
                 <strong>Ayush AI</strong>
                 <span className="chatbot-panel__status">

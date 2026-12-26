@@ -1,8 +1,7 @@
 import React from "react";
 
 /**
- * Restrained Midnight Graphite background atmosphere: subtle geometric grid,
- * muted graphite texture, and soft radial lighting.
+ * Light background with a subtle grid, texture, and soft radial lighting.
  */
 export default function BackgroundAtmosphere() {
   return (

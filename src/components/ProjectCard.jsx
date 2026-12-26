@@ -3,18 +3,10 @@ import { ArrowUpRight, ChevronRight, ExternalLink, Eye, Github } from "lucide-re
 import Button from "./ui/Button";
 
 /**
- * Unified flagship project showcase card following Midnight Graphite — Champagne Gold.
+ * Project showcase with selectable module previews.
  */
 export default function ProjectCard({ project, onInspect }) {
-  const previewNodes = project.modules.map((module, index) => ({
-    tag: project.previewType === "startuppilot"
-      ? ["AGENT 01", "AGENT 02", "NEXT.JS UI"][index]
-      : ["SENTINEL-2", "MODULE", "FASTAPI + REACT"][index],
-    title: project.previewType === "startuppilot"
-      ? ["Market & Competitor", "Financial & Risk", "Pitch & Roadmap"][index]
-      : ["GEE Imagery", "Drought & Stress", "Crop Dashboard"][index],
-    detail: module.detail,
-  }));
+  const previewNodes = project.modules;
   const [activeNode, setActiveNode] = useState(0);
 
   return (

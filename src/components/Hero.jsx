@@ -34,7 +34,7 @@ export default function Hero({ onNavigate }) {
 
           <Reveal delay={120}>
             <h1 className="hero__headline">
-              Building <span className="hero__headline-accent">Intelligent Systems</span> That Solve Real-World Problems.
+              {PROFILE.headline.lead} <span className="hero__headline-accent">{PROFILE.headline.accent}</span> {PROFILE.headline.end}
             </h1>
           </Reveal>
 
@@ -122,7 +122,7 @@ export default function Hero({ onNavigate }) {
                 {PROFILE.monogram}
               </div>
               <span className="profile-frame__caption">
-                B.TECH CSE (AI &amp; ML) · ABES EC
+                {PROFILE.degreeShort.toUpperCase()}
               </span>
             </div>
 
@@ -140,12 +140,12 @@ export default function Hero({ onNavigate }) {
               <div className="profile-spec">
                 <span className="profile-spec__label">PRIMARY STACK</span>
                 <span className="profile-spec__value">Python · FastAPI</span>
-                <span className="profile-spec__meter profile-spec__meter--stack" aria-hidden="true"><span style={{ "--meter-value": "82%" }} /></span>
+                <span className="profile-spec__line" aria-hidden="true" />
               </div>
               <div className="profile-spec">
                 <span className="profile-spec__label">DSA (C++)</span>
                 <span className="profile-spec__value">100+ Solved</span>
-                <span className="profile-spec__meter profile-spec__meter--practice" aria-hidden="true"><span style={{ "--meter-value": "100%" }} /></span>
+                <span className="profile-spec__line profile-spec__line--teal" aria-hidden="true" />
               </div>
             </div>
           </aside>

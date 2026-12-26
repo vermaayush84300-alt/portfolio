@@ -35,7 +35,7 @@ export default function Contact({ onOpenChat }) {
             <div>
               <h3 className="contact-box__title">Open to Internships &amp; Engineering Collaboration</h3>
               <p className="contact-box__desc">
-                Seeking AI/ML Engineering and Full-Stack Development internships where I can contribute
+                Seeking AI/ML or Software Development internships where I can contribute
                 with Python, FastAPI, machine learning pipelines, and React.js/Next.js interfaces.
               </p>
 

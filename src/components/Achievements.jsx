@@ -4,7 +4,6 @@ import { ArrowUpRight, Award, CheckCircle2, ExternalLink, Eye, X } from "lucide-
 import {
   ACHIEVEMENTS,
   CERTIFICATES,
-  RESEARCH_AREAS,
 } from "../data/portfolioData";
 import SectionHeading from "./ui/SectionHeading";
 import Button from "./ui/Button";
@@ -29,7 +28,7 @@ function CertificateModal({ cert, onClose }) {
           <div>
             <span className="modal-panel__eyebrow">
               <CheckCircle2 size={13} style={{ display: "inline", verticalAlign: "-2px", marginRight: 6 }} />
-              {cert.badge} · {cert.year}
+              {cert.badge}
             </span>
             <h3 className="modal-panel__title">{cert.title}</h3>
             <p className="project-card__subtitle" style={{ marginBottom: 0 }}>
@@ -83,44 +82,21 @@ function CertificateModal({ cert, onClose }) {
 }
 
 /**
- * Applied AI/ML Research focus areas, competitive programming & hackathon achievements,
- * and verified certifications with lightbox inspection.
+ * Achievements and certifications from the portfolio resume.
  */
-export default function Research() {
+export default function Achievements() {
   const [activeCert, setActiveCert] = useState(null);
 
   return (
-    <section className="section" id="research">
+    <section className="section" id="achievements">
       <div className="container">
         <Reveal>
           <SectionHeading
-            eyebrow="// 04 · RESEARCH & CREDENTIALS"
-            title="Applied AI/ML exploration, engineering milestones, and certifications."
-            subtitle="Focused technical investigations embedded within AgriSentinel and StartupPilot AI, alongside competitive programming and verified coursework."
+            eyebrow="// 04 · ACHIEVEMENTS"
+            title="Programming, hackathons, and professional learning."
+            subtitle="Highlights from competitive programming, campus leadership, project work, and completed training."
           />
         </Reveal>
-
-        <div className="research__grid">
-          {RESEARCH_AREAS.map((area, idx) => (
-            <Reveal key={area.code} delay={idx * 80}>
-              <article className="research-card">
-                <div className="research-card__top">
-                  <span className="research-card__code">{area.code}</span>
-                  <span className="research-card__context">{area.context}</span>
-                </div>
-                <h3 className="research-card__title">{area.title}</h3>
-                <p className="research-card__summary">{area.summary}</p>
-                <div className="research-card__tags">
-                  {area.tags.map((tag) => (
-                    <span key={tag} className="project-tag">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
 
         <div className="achievements-strip">
           {ACHIEVEMENTS.map((item, idx) => (
@@ -135,7 +111,7 @@ export default function Research() {
         </div>
 
         <Reveal>
-          <h3 className="cert__subheading">Verified Certifications &amp; Training</h3>
+          <h3 className="cert__subheading">Certifications &amp; Training</h3>
         </Reveal>
 
         <div className="cert__grid">
@@ -159,7 +135,7 @@ export default function Research() {
                     </div>
                     <h4 className="cert-card__title">{cert.title}</h4>
                     <span className="cert-card__issuer">{cert.issuer}</span>
-                    <span className="cert-card__year">Completed · {cert.year}</span>
+                    <span className="cert-card__year">Completed</span>
                     <span className="cert-card__footer">
                       <Eye size={14} /> Inspect Certificate <ArrowUpRight size={13} />
                     </span>
@@ -174,7 +150,7 @@ export default function Research() {
                     </div>
                     <h4 className="cert-card__title">{cert.title}</h4>
                     <span className="cert-card__issuer">{cert.issuer}</span>
-                    <span className="cert-card__year">{cert.year}</span>
+                    <span className="cert-card__year">Completed</span>
                     <span className="cert-card__footer cert-card__footer--muted">
                       Listed on Resume
                     </span>

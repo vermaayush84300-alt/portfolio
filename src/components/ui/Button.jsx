@@ -1,7 +1,7 @@
 import React from "react";
 
 /**
- * Reusable button/link control aligned with Midnight Graphite — Champagne Gold.
+ * Reusable button and link control.
  */
 export default function Button({
   variant = "primary",

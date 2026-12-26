@@ -3,7 +3,7 @@ import { Github, Linkedin, Mail } from "lucide-react";
 import { NAV_LINKS, PROFILE } from "../data/portfolioData";
 
 /**
- * Clean professional footer aligned with Midnight Graphite — Champagne Gold.
+ * Portfolio footer with navigation and social links.
  */
 export default function Footer({ onNavigate }) {
   return (
@@ -16,7 +16,7 @@ export default function Footer({ onNavigate }) {
               <span className="footer__name">{PROFILE.name}</span>
             </div>
             <p className="footer__tagline">
-              AI/ML &amp; Full-Stack Developer · B.Tech CSE (ABES Engineering College)
+              AI/ML &amp; Software Development · {PROFILE.degreeShort}
             </p>
           </div>
 

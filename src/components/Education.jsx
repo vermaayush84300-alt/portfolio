@@ -14,7 +14,7 @@ export default function Education() {
         <Reveal>
           <SectionHeading
             eyebrow="// 05 · EDUCATION"
-            title="Academic foundation in Computer Science and AI/ML."
+            title="Academic foundation in Computer Science and Engineering."
           />
         </Reveal>
 
@@ -35,7 +35,7 @@ export default function Education() {
                     <span className="timeline__status">{entry.status}</span>
                   </div>
                 </div>
-                <p className="timeline__detail">{entry.detail}</p>
+                {entry.detail && <p className="timeline__detail">{entry.detail}</p>}
               </div>
             </Reveal>
           ))}

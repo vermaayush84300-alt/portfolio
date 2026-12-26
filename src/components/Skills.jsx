@@ -4,8 +4,7 @@ import SectionHeading from "./ui/SectionHeading";
 import Reveal from "./ui/Reveal";
 
 /**
- * Categorized technical skills section across 6 genuine domains from Ayush's resume,
- * without arbitrary percentage bars.
+ * Technical skills grouped by domain from the resume.
  */
 export default function Skills() {
   return (
@@ -14,8 +13,8 @@ export default function Skills() {
         <Reveal>
           <SectionHeading
             eyebrow="// 02 · TECHNICAL SKILLS"
-            title="Technologies across AI/ML, data science, and full-stack engineering."
-            subtitle="Core languages, machine learning libraries, backend APIs, and modern frontend tools used across academic coursework and production builds."
+            title="Technical skills across AI, geospatial analysis, and web development."
+            subtitle="Languages, web technologies, databases, AI tools, and fundamentals from my coursework and projects."
           />
         </Reveal>
 
