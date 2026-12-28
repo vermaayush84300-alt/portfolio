@@ -530,20 +530,20 @@ img {
   min-height: calc(100vh - 64px);
   display: flex;
   align-items: center;
-  padding: 56px 0 72px;
+  padding: 28px 0 40px;
 }
 
 .hero__grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 44px;
+  gap: 32px;
   align-items: center;
 }
 
 @media (min-width: 960px) {
   .hero__grid {
     grid-template-columns: 1.32fr 0.88fr;
-    gap: 56px;
+    gap: 44px;
   }
 }
 
@@ -551,15 +551,15 @@ img {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
 .hero__status-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
+  padding: 6px 13px;
   border-radius: 999px;
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -578,7 +578,7 @@ img {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .hero__name {
@@ -603,12 +603,12 @@ img {
 .hero__headline {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.2rem, 4.35vw, 3.8rem);
+  font-size: clamp(2.15rem, 3.6vw, 3.45rem);
   line-height: 1.08;
   letter-spacing: -0.03em;
   color: var(--text-primary);
-  margin-bottom: 20px;
-  max-width: 720px;
+  margin-bottom: 14px;
+  max-width: 660px;
 }
 
 .hero__headline-accent {
@@ -616,18 +616,18 @@ img {
 }
 
 .hero__description {
-  font-size: clamp(0.98rem, 1.15vw, 1.08rem);
-  line-height: 1.7;
+  font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+  line-height: 1.62;
   color: var(--text-secondary);
-  max-width: 600px;
-  margin-bottom: 26px;
+  max-width: 580px;
+  margin-bottom: 20px;
 }
 
 .hero__specs {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 30px;
+  margin-bottom: 22px;
 }
 
 .tech-label {
@@ -655,7 +655,7 @@ img {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  margin-bottom: 26px;
+  margin-bottom: 18px;
 }
 
 .hero__socials {
@@ -901,64 +901,63 @@ img {
   background: var(--accent-sage);
 }
 
-/* Desktop hero proportions follow the supplied reference. */
+/* Balanced desktop hero proportions so all hero content fits above the fold. */
 @media (min-width: 1100px) {
   .navbar__inner,
   .hero .container {
-    max-width: 1520px;
-    padding-left: 28px;
-    padding-right: 28px;
+    max-width: 1220px;
+    padding-left: 24px;
+    padding-right: 24px;
   }
 
   .hero {
-    min-height: calc(100vh - 68px);
-    padding: 44px 0 56px;
+    min-height: calc(100vh - 64px);
+    padding: 28px 0 42px;
   }
 
   .hero__grid {
-    grid-template-columns: minmax(0, 1.55fr) minmax(380px, 1fr);
-    gap: clamp(48px, 5vw, 96px);
+    grid-template-columns: minmax(0, 1.32fr) minmax(340px, 0.88fr);
+    gap: clamp(36px, 4vw, 60px);
   }
 
   .hero__headline {
-    font-size: clamp(3.8rem, 4.1vw, 4.7rem);
-    line-height: 1.06;
-    max-width: 850px;
-    margin-bottom: 28px;
+    font-size: clamp(2.85rem, 3.6vw, 3.55rem);
+    line-height: 1.08;
+    max-width: 660px;
+    margin-bottom: 16px;
   }
 
   .hero__description {
-    font-size: clamp(1.15rem, 1.25vw, 1.45rem);
-    max-width: 760px;
-    margin-bottom: 32px;
+    font-size: 1.04rem;
+    max-width: 580px;
+    margin-bottom: 22px;
   }
 
-  .hero__name { font-size: 20px; }
-  .hero__role-label { font-size: 15px; }
-  .hero__status-pill, .tech-label { font-size: 14px; }
-  .hero__status-pill { padding: 9px 17px; }
-  .tech-label { padding: 7px 14px; }
-  .hero__top-meta { margin-bottom: 26px; }
-  .hero__identity-line { margin-bottom: 20px; }
-  .hero__specs { margin-bottom: 36px; gap: 10px; }
-  .hero__actions { margin-bottom: 28px; }
-  .hero__actions .btn { padding: 14px 24px; font-size: 16px; }
-  .hero__social-link { font-size: 16px; }
+  .hero__name { font-size: 16px; }
+  .hero__role-label { font-size: 13px; }
+  .hero__status-pill { font-size: 12.5px; padding: 6px 14px; }
+  .tech-label { font-size: 12.5px; padding: 5px 11px; }
+  .hero__top-meta { margin-bottom: 16px; }
+  .hero__identity-line { margin-bottom: 12px; }
+  .hero__specs { margin-bottom: 24px; gap: 8px; }
+  .hero__actions { margin-bottom: 18px; }
+  .hero__actions .btn { padding: 11px 20px; font-size: 14.5px; }
+  .hero__social-link { font-size: 14px; }
 
   .profile-frame {
-    max-width: 500px;
-    padding: 32px;
+    max-width: 400px;
+    padding: 22px;
   }
 
-  .profile-frame__header { margin-bottom: 24px; padding-bottom: 16px; }
-  .profile-frame__code, .profile-frame__live { font-size: 14px; }
-  .profile-frame__portrait { height: 250px; margin-bottom: 24px; }
-  .profile-frame__emblem { width: 110px; height: 110px; font-size: 36px; }
-  .profile-frame__caption { font-size: 14px; text-align: center; }
-  .profile-frame__specs { gap: 12px; }
-  .profile-spec { padding: 15px; }
-  .profile-spec__label { font-size: 13px; }
-  .profile-spec__value { font-size: 17px; }
+  .profile-frame__header { margin-bottom: 16px; padding-bottom: 10px; }
+  .profile-frame__code, .profile-frame__live { font-size: 12px; }
+  .profile-frame__portrait { height: 170px; margin-bottom: 16px; }
+  .profile-frame__emblem { width: 82px; height: 82px; font-size: 26px; margin-bottom: 10px; }
+  .profile-frame__caption { font-size: 12px; text-align: center; }
+  .profile-frame__specs { gap: 10px; }
+  .profile-spec { padding: 11px 12px; }
+  .profile-spec__label { font-size: 11px; }
+  .profile-spec__value { font-size: 14.5px; }
 }
 
 .profile-frame {
@@ -1695,9 +1694,15 @@ img {
   margin-bottom: 40px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 720px) {
   .achievements-strip {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1080px) {
+  .achievements-strip {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
@@ -1751,9 +1756,9 @@ img {
   }
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1024px) {
   .cert__grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 

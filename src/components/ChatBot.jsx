@@ -18,8 +18,10 @@ function projectReply(project) {
 
 function buildBotReply(rawText) {
   const text = rawText.toLowerCase().trim();
-  const project = PROJECTS.find((item) =>
-    text.includes(item.id.replace("-ai", ""))
+  const project = PROJECTS.find(
+    (item) =>
+      text.includes(item.id.replace("-ai", "")) ||
+      (item.id === "opencrewbot" && /\b(crew|workforce|chatbot)\b/.test(text))
   );
   if (project) return projectReply(project);
   if (/\b(project|projects|work|built|portfolio)\b/.test(text)) {
