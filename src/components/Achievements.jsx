@@ -31,7 +31,7 @@ function CertificateModal({ cert, onClose }) {
               {cert.badge}
             </span>
             <h3 className="modal-panel__title">{cert.title}</h3>
-            <p className="project-card__subtitle" style={{ marginBottom: 0 }}>
+            <p className="cert-modal__subtitle">
               Issued by {cert.issuer}
             </p>
           </div>
@@ -45,7 +45,7 @@ function CertificateModal({ cert, onClose }) {
           </button>
         </div>
 
-        <p className="project-card__summary">{cert.description}</p>
+        <p className="cert-modal__summary">{cert.description}</p>
 
         <div className="cert-modal__images">
           {cert.image && (
@@ -61,7 +61,7 @@ function CertificateModal({ cert, onClose }) {
         </div>
 
         {cert.verifyUrl && (
-          <div className="project-card__actions" style={{ marginTop: 18 }}>
+          <div className="cert-modal__actions">
             <Button
               href={cert.verifyUrl}
               target="_blank"
@@ -88,11 +88,11 @@ export default function Achievements() {
   const [activeCert, setActiveCert] = useState(null);
 
   return (
-    <section className="section" id="achievements">
+    <section className="section section--alt" id="achievements">
       <div className="container">
         <Reveal>
           <SectionHeading
-            eyebrow="// 04 · ACHIEVEMENTS"
+            eyebrow="// 03 · ACHIEVEMENTS"
             title="Programming, hackathons, and professional learning."
             subtitle="Highlights from competitive programming, campus leadership, project work, and completed training."
           />

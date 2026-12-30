@@ -4,7 +4,7 @@ import SectionHeading from "./ui/SectionHeading";
 import Reveal from "./ui/Reveal";
 
 /**
- * Technical skills grouped by domain from the resume.
+ * 4-column Technical Arsenal matching the reference layout.
  */
 export default function Skills() {
   return (
@@ -12,32 +12,29 @@ export default function Skills() {
       <div className="container">
         <Reveal>
           <SectionHeading
-            eyebrow="// 02 · TECHNICAL SKILLS"
-            title="Technical skills across AI, geospatial analysis, and web development."
-            subtitle="Languages, web technologies, databases, AI tools, and fundamentals from my coursework and projects."
+            eyebrow="// 02 · SKILLS & TOOLING"
+            title="Technical Arsenal"
           />
         </Reveal>
 
-        <div className="skills__grid">
+        <div className="arsenal__grid">
           {SKILL_CATEGORIES.map((category, idx) => {
             const Icon = category.icon;
             return (
               <Reveal key={category.id} delay={idx * 60}>
-                <article className="skill-card">
-                  <div className="skill-card__top">
-                    <div className="skill-card__icon" aria-hidden="true">
-                      <Icon size={18} />
-                    </div>
-                    <span className="skill-card__num">{category.number}</span>
+                <article className={`arsenal-card arsenal-card--${category.accent}`}>
+                  <div className="arsenal-card__icon" aria-hidden="true">
+                    <Icon size={20} />
                   </div>
-                  <h3 className="skill-card__title">{category.title}</h3>
-                  <div className="skill-card__items">
+                  <h3 className="arsenal-card__title">{category.title}</h3>
+                  <ul className="arsenal-card__list">
                     {category.items.map((item) => (
-                      <span key={item} className="skill-pill">
-                        {item}
-                      </span>
+                      <li key={item.name} className="arsenal-card__row">
+                        <span className="arsenal-card__name">{item.name}</span>
+                        <span className="arsenal-card__detail">{item.detail}</span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </article>
               </Reveal>
             );

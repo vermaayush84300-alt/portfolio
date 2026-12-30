@@ -4,7 +4,6 @@ import { NAV_LINKS } from "./data/portfolioData";
 import BackgroundAtmosphere from "./components/BackgroundAtmosphere";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import About from "./components/About";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import Achievements from "./components/Achievements";
@@ -98,9 +97,8 @@ export default function App() {
 
       <main>
         <Hero onNavigate={handleNavigate} />
-        <About />
-        <Skills />
         <Projects />
+        <Skills />
         <Achievements />
         <Education />
         <Contact onOpenChat={() => setChatOpen(true)} />

@@ -5,8 +5,7 @@ import Button from "./ui/Button";
 import Reveal from "./ui/Reveal";
 
 /**
- * Hero section immediately communicating who Ayush is, what he builds,
- * the technologies he uses, and the opportunities he is seeking.
+ * Focused Hero section introducing Ayush, core stack, and internship availability.
  */
 export default function Hero({ onNavigate }) {
   return (
@@ -34,7 +33,9 @@ export default function Hero({ onNavigate }) {
 
           <Reveal delay={120}>
             <h1 className="hero__headline">
-              {PROFILE.headline.lead} <span className="hero__headline-accent">{PROFILE.headline.accent}</span> {PROFILE.headline.end}
+              {PROFILE.headline.lead}{" "}
+              <span className="hero__headline-accent">{PROFILE.headline.accent}</span>{" "}
+              {PROFILE.headline.end}
             </h1>
           </Reveal>
 
@@ -102,16 +103,11 @@ export default function Hero({ onNavigate }) {
 
         <Reveal delay={140} className="hero__visual">
           <aside className="profile-frame" aria-label="Developer profile overview">
-            <span className="profile-frame__corner profile-frame__corner--tl" aria-hidden="true" />
-            <span className="profile-frame__corner profile-frame__corner--tr" aria-hidden="true" />
-            <span className="profile-frame__corner profile-frame__corner--bl" aria-hidden="true" />
-            <span className="profile-frame__corner profile-frame__corner--br" aria-hidden="true" />
-
             <div className="profile-frame__header">
-              <span className="profile-frame__code">SYS.PROFILE // AK-2029</span>
+              <span className="profile-frame__code">PROFILE // AK-2029</span>
               <span className="profile-frame__live">
                 <span className="status-dot" aria-hidden="true" />
-                ACTIVE
+                OPEN TO INTERNSHIPS
               </span>
             </div>
 
@@ -130,22 +126,18 @@ export default function Hero({ onNavigate }) {
               <div className="profile-spec">
                 <span className="profile-spec__label">CGPA</span>
                 <span className="profile-spec__value">{PROFILE.cgpa}</span>
-                <span className="profile-spec__meter" aria-hidden="true"><span style={{ "--meter-value": "92%" }} /></span>
               </div>
               <div className="profile-spec">
                 <span className="profile-spec__label">1ST YR YGPA</span>
                 <span className="profile-spec__value">9.31 / 10</span>
-                <span className="profile-spec__meter" aria-hidden="true"><span style={{ "--meter-value": "93.1%" }} /></span>
               </div>
               <div className="profile-spec">
                 <span className="profile-spec__label">PRIMARY STACK</span>
                 <span className="profile-spec__value">Python · FastAPI</span>
-                <span className="profile-spec__line" aria-hidden="true" />
               </div>
               <div className="profile-spec">
                 <span className="profile-spec__label">DSA (C++)</span>
                 <span className="profile-spec__value">100+ Solved</span>
-                <span className="profile-spec__line profile-spec__line--teal" aria-hidden="true" />
               </div>
             </div>
           </aside>

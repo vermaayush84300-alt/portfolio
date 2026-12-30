@@ -1,10 +1,8 @@
 import {
   Code2,
   Brain,
-  Database,
-  Layout,
-  Wrench,
-  BookOpen,
+  Layers,
+  Cpu,
   Github,
   Linkedin,
   Mail,
@@ -23,11 +21,15 @@ export const RESUME_FILENAME = "Ayush_Kumar_Resume.pdf";
 export const PROFILE = {
   name: "Ayush Kumar",
   monogram: "AK",
-  positioning: "AI/ML & SOFTWARE DEVELOPMENT",
-  headline: { lead: "Building", accent: "Intelligent Systems", end: "That Solve Real-World Problems." },
+  positioning: "AI/ML & FULL-STACK DEVELOPMENT",
+  headline: {
+    lead: "Building",
+    accent: "Intelligent Systems",
+    end: "That Solve Real-World Problems.",
+  },
   intro:
-    "B.Tech Computer Science student (9.2/10 CGPA) who has built 3 full-stack and AI-driven projects using Python, FastAPI, React.js and Next.js, seeking an AI/ML or Software Development internship.",
-  availability: "Seeking AI/ML or Software Development Internships",
+    "B.Tech Computer Science student (9.2/10 CGPA) who has built 3 full-stack and AI-driven projects using Python, FastAPI, React.js and Next.js, seeking an AI/ML or Full-Stack Development internship.",
+  availability: "Seeking AI/ML or Full-Stack Development Internships",
   location: "Ghaziabad, Uttar Pradesh, India",
   email: "vermaayush84300@gmail.com",
   phone: "+91 9956625995",
@@ -49,201 +51,115 @@ export const PROFILE = {
 
 export const NAV_LINKS = [
   { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
   { id: "achievements", label: "Achievements" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
 ];
 
-export const ABOUT_CONTENT = {
-  eyebrow: "// 01 · ABOUT",
-  title: "Building applications with AI, geospatial data and web technologies.",
-  paragraphs: [
-    "I am a second-year Computer Science and Engineering undergraduate at ABES Engineering College (AKTU, Ghaziabad), with a 9.2/10 CGPA and a first-year YGPA of 9.31 across 46/46 credits. My coursework includes DSA in C++, OOP, DBMS, linear algebra, probability and statistics, machine learning foundations, and discrete mathematics.",
-    "My projects include AgriSentinel for satellite crop monitoring, StartupPilot AI for business planning and OpenCrewBot 2.0 for multi-agent task orchestration.",
-    "I use Python, FastAPI, React.js and Next.js to build applications. I have solved 100+ C++ DSA problems on LeetCode and CodeChef and earned the CodeChef 50 Days Badge. I am seeking an AI/ML or Software Development internship.",
-  ],
-  profileCard: {
-    code: "PROFILE.TELEMETRY",
-    heading: "Technical Focus & Trajectory",
-    items: [
-      {
-        label: "Technical Interests",
-        value:
-          "Applied machine learning, multi-agent systems, geospatial analysis, and full-stack web development.",
-      },
-      {
-        label: "Project Technologies",
-        value:
-          "Machine learning with PyTorch and Scikit-learn, FastAPI services, React.js and Next.js dashboards, and C++ DSA practice.",
-      },
-      {
-        label: "Professional Goals",
-        value:
-          "Contributing as an AI/ML or Software Development intern building practical applications.",
-      },
-    ],
-  },
-};
-
+/* Strictly 4 sections matching the reference Technical Arsenal layout */
 export const SKILL_CATEGORIES = [
   {
-    number: "01",
     id: "languages",
-    title: "Programming Languages",
+    title: "Core Languages",
+    accent: "cyan",
     icon: Code2,
-    items: ["Python", "C++", "C", "JavaScript", "SQL"],
-  },
-  {
-    number: "02",
-    id: "web",
-    title: "Web Development",
-    icon: Layout,
     items: [
-      "React.js", "Next.js", "TypeScript", "Node.js", "Express.js", "FastAPI",
-      "REST APIs", "HTML5", "CSS3", "Tailwind CSS", "Three.js",
+      { name: "Python", detail: "AI & FastAPI" },
+      { name: "C++ (DSA, OOP)", detail: "100+ Solved" },
+      { name: "JavaScript / TS", detail: "React & Next.js" },
+      { name: "SQL / C", detail: "DBMS & Core" },
     ],
   },
   {
-    number: "03",
-    id: "databases-cloud",
-    title: "Databases & Cloud",
-    icon: Database,
-    items: ["MongoDB", "MySQL", "SQLite", "Google Cloud Platform (GCP)"],
-  },
-  {
-    number: "04",
     id: "ai-geospatial",
     title: "AI & Geospatial",
+    accent: "violet",
     icon: Brain,
     items: [
-      "Google Earth Engine", "Leaflet.js (GIS)", "Sentinel-2", "NumPy", "Pandas",
-      "Scikit-learn", "PyTorch", "OpenCV", "Matplotlib",
+      { name: "PyTorch & Scikit-learn", detail: "ML Models" },
+      { name: "Google Earth Engine", detail: "Satellite Data" },
+      { name: "Sentinel-2 / Leaflet.js", detail: "GIS & Crop Health" },
+      { name: "OpenCV / NumPy / Pandas", detail: "Vision & Data" },
     ],
   },
   {
-    number: "05",
-    id: "tools",
-    title: "Tools & Technologies",
-    icon: Wrench,
-    items: ["Git", "GitHub", "VS Code", "Postman", "Jupyter Notebook", "Google Colab", "Power BI"],
+    id: "web",
+    title: "Full-Stack Web",
+    accent: "emerald",
+    icon: Layers,
+    items: [
+      { name: "React.js & Next.js", detail: "Frontend UI" },
+      { name: "FastAPI", detail: "REST APIs" },
+      { name: "Node.js & Express.js", detail: "Backend" },
+      { name: "Tailwind CSS / Three.js", detail: "Responsive & 3D" },
+    ],
   },
   {
-    number: "06",
-    id: "fundamentals",
-    title: "Core Fundamentals",
-    icon: BookOpen,
-    items: ["DSA", "Two Pointers", "Sliding Window", "Graphs", "Trees", "Dynamic Programming", "OOP", "DBMS", "Machine Learning"],
+    id: "systems-tools",
+    title: "Data, Cloud & Tools",
+    accent: "amber",
+    icon: Cpu,
+    items: [
+      { name: "MongoDB / MySQL / SQLite", detail: "Databases" },
+      { name: "Google Cloud (GCP)", detail: "Cloud Platform" },
+      { name: "Git / GitHub / Postman", detail: "Workflow & APIs" },
+      { name: "Power BI / Jupyter / Colab", detail: "Analytics & ML" },
+    ],
   },
 ];
 
 export const PROJECTS = [
   {
     id: "agrisentinel",
-    index: "PROJECT 01",
     category: "AI & Geospatial System",
-    name: "AgriSentinel",
-    subtitle: "AI-Powered Agricultural Monitoring System",
-    status: "Geospatial Monitoring",
+    categoryAccent: "emerald",
+    status: "Sentinel-2 & GEE Pipeline",
+    name: "AgriSentinel: AI-Powered Agricultural Monitoring System",
     summary:
-      "A satellite-driven crop monitoring platform that uses Sentinel-2 imagery and Google Earth Engine to assess crop health.",
-    highlights: [
-      "Implemented geospatial data processing workflows and interactive maps for satellite-derived agricultural insights.",
-      "Built Python and FastAPI REST APIs to process and serve satellite data to the React.js frontend.",
-      "Designed React.js dashboards that present geospatial results for data-driven farming decisions.",
-    ],
-    modules: [
-      {
-        tag: "SENTINEL-2",
-        title: "Satellite imagery",
-        detail: "Processes Sentinel-2 imagery with Google Earth Engine to assess crop health.",
-      },
-      {
-        tag: "GEE",
-        title: "Geospatial analysis",
-        detail: "Prepares geospatial data and crop health insights for interactive maps.",
-      },
-      {
-        tag: "FASTAPI + REACT",
-        title: "Crop dashboard",
-        detail: "Serves processed satellite data to a React.js dashboard and interactive map.",
-      },
-    ],
+      "Satellite-driven crop monitoring pipeline leveraging Sentinel-2 imagery and Google Earth Engine to assess crop health, backed by Python and FastAPI REST APIs serving geospatial insights to an interactive React.js dashboard.",
+    pipeline: "Sentinel-2 Imagery + GEE -> FastAPI REST APIs -> React.js GIS Dashboard",
     stack: ["React.js", "Python", "FastAPI", "Sentinel-2", "Google Earth Engine"],
     live: "https://agri-sentinel-peach.vercel.app/",
     github: "https://github.com/vermaayush84300-alt/AgriSentinel",
+    previewImage: `${import.meta.env.BASE_URL}projects/agrisentinel-preview.jpg`,
   },
   {
     id: "startuppilot-ai",
-    index: "PROJECT 02",
     category: "Multi-Agent AI Platform",
-    name: "StartupPilot AI",
-    subtitle: "Multi-Agent Startup Planning Assistant",
-    status: "Multi-Agent System",
+    categoryAccent: "cyan",
+    status: "4 Specialized AI Agents",
+    name: "StartupPilot AI: Multi-Agent Startup Planning Assistant",
     summary:
-      "A FastAPI-powered multi-agent system that transforms startup ideas into structured business plans using 4 specialized AI agents.",
-    highlights: [
-      "Defined agent workflows across 4 planning domains: market research, competitor analysis, financial planning, and risk assessment.",
-      "Built a Python and FastAPI backend orchestrating specialized multi-agent workflows.",
-      "Delivered a Next.js dashboard that generates 3 key outputs: financial projections, investor pitch decks, and execution roadmaps.",
-    ],
-    modules: [
-      {
-        tag: "AGENTS 01–02",
-        title: "Market & competitors",
-        detail: "Researches the target market and analyzes the competitive landscape.",
-      },
-      {
-        tag: "AGENTS 03–04",
-        title: "Finance & risk",
-        detail: "Develops financial projections and evaluates early-stage business risks.",
-      },
-      {
-        tag: "NEXT.JS",
-        title: "Planning outputs",
-        detail: "Presents financial projections, investor pitch decks, and execution roadmaps.",
-      },
-    ],
-    stack: ["Python", "FastAPI", "Next.js"],
+      "FastAPI-powered multi-agent system that transforms startup ideas into structured business plans across 4 planning domains—market research, competitor analysis, financial planning, and risk assessment—through an interactive Next.js dashboard.",
+    pipeline: "4 Planning Agents (Market | Competitor | Finance | Risk) -> Pitch & Roadmap UI",
+    stack: ["Python", "FastAPI", "Next.js", "Multi-Agent AI", "REST APIs"],
     live: "https://backend-ashen-one-tavu743kdx.vercel.app/",
     github: "https://github.com/vermaayush84300-alt/venturepilotAi",
+    previewImage: `${import.meta.env.BASE_URL}projects/startuppilot-preview.jpg`,
   },
   {
     id: "opencrewbot",
-    index: "PROJECT 03",
-    category: "Multi-Agent AI Platform",
-    name: "OpenCrewBot 2.0",
-    subtitle: "Multi-Agent AI Workforce Platform",
-    status: "Multi-Agent Orchestration",
+    category: "Multi-Agent Orchestration",
+    categoryAccent: "violet",
+    status: "8 Agents · DAG Workflows",
+    name: "OpenCrewBot 2.0: Multi-Agent AI Workforce Platform",
     summary:
-      "A full-stack AI workforce platform with eight specialized agents, task orchestration and human approval workflows.",
-    highlights: [
-      "Developed a Next.js and TypeScript frontend with a Python and FastAPI backend integrating eight specialized AI agents.",
-      "Implemented OpenRouter integration, DAG based task dependencies and human approval workflows.",
-      "Connected the frontend to REST APIs to display agent responses, track execution and manage conversation history.",
+      "Full-stack AI workforce platform built with Next.js, TypeScript, Python, and FastAPI, integrating 8 specialized AI agents via OpenRouter API with DAG-based dependency management, human approval workflows, and conversation history tracking.",
+    pipeline: "OpenRouter (8 Agents) -> DAG Task Dependencies + Human Approval -> SQLite / REST",
+    stack: [
+      "Python",
+      "FastAPI",
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "SQLite",
+      "OpenRouter",
     ],
-    modules: [
-      {
-        tag: "AI AGENTS",
-        title: "Agent workforce",
-        detail: "Coordinates eight specialized agents through OpenRouter.",
-      },
-      {
-        tag: "ORCHESTRATION",
-        title: "Task dependencies",
-        detail: "Manages task dependencies and human approval workflows.",
-      },
-      {
-        tag: "NEXT.JS + FASTAPI",
-        title: "Conversation dashboard",
-        detail: "Displays agent responses, task execution and conversation history.",
-      },
-    ],
-    stack: ["Python", "FastAPI", "Next.js", "React", "TypeScript", "Tailwind CSS", "SQLite", "OpenRouter", "REST APIs", "Vercel", "Render"],
     live: "https://chatbot-project-jet.vercel.app/",
     github: "https://github.com/vermaayush84300-alt/chatbot_project",
+    previewImage: `${import.meta.env.BASE_URL}projects/opencrewbot-preview.jpg`,
   },
 ];
 
@@ -251,22 +167,26 @@ export const ACHIEVEMENTS = [
   {
     title: "Competitive Programming",
     metric: "100+ DSA Problems · CodeChef 50 Days",
-    detail: "Solved 100+ C++ DSA problems on LeetCode and CodeChef and earned the CodeChef 50 Days Badge.",
+    detail:
+      "Solved 100+ C++ DSA problems on LeetCode and CodeChef and earned the CodeChef 50 Days Badge.",
   },
   {
     title: "Hackathon Projects",
     metric: "2 Hackathons · 4-Member Teams",
-    detail: "Developed a quantum computing disease analyzer and a policy analyzer with problem prediction in 4-member teams at 2 hackathons.",
+    detail:
+      "Developed a quantum computing disease analyzer and a policy analyzer with problem prediction in 4-member teams at 2 hackathons.",
   },
   {
     title: "Campus Ambassador",
     metric: "Campuscrew",
-    detail: "Promoted Campuscrew programs to fellow students on campus as a selected Campus Ambassador.",
+    detail:
+      "Promoted Campuscrew programs to fellow students on campus as a selected Campus Ambassador.",
   },
   {
     title: "Public GitHub Repositories",
     metric: "3 Projects · DSA Practice",
-    detail: "Maintain public GitHub repositories for 3 projects and C++ DSA practice, pushing updates with every new build.",
+    detail:
+      "Maintain public GitHub repositories for 3 projects and C++ DSA practice, pushing updates with every new build.",
   },
 ];
 
@@ -323,14 +243,8 @@ export const EDUCATION = [
     school: "ABES Engineering College, AKTU · Ghaziabad, India",
     period: "2025 – 2029 (Expected)",
     status: "CGPA: 9.2 / 10 · 1st Year YGPA: 9.31 (46/46 Credits)",
-    detail: "Coursework: Data Structures and Algorithms in C++, OOP, Database Management Systems, Linear Algebra, Probability and Statistics, Machine Learning Foundations, and Discrete Mathematics.",
-  },
-  {
-    degree: "Secondary Education (Class X), UP Board",
-    school: "Bal Guide Inter College · Lucknow, India",
-    period: "2023",
-    status: "92.00%",
-    detail: "",
+    detail:
+      "Coursework: Data Structures & Algorithms in C++, OOP, Database Management Systems, Linear Algebra, Probability & Statistics, Machine Learning Foundations, Discrete Mathematics.",
   },
 ];
 

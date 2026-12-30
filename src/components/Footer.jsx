@@ -16,7 +16,7 @@ export default function Footer({ onNavigate }) {
               <span className="footer__name">{PROFILE.name}</span>
             </div>
             <p className="footer__tagline">
-              AI/ML &amp; Software Development · {PROFILE.degreeShort}
+              AI/ML &amp; Full-Stack Development · {PROFILE.degreeShort}
             </p>
           </div>
 

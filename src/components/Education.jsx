@@ -9,11 +9,11 @@ import Reveal from "./ui/Reveal";
  */
 export default function Education() {
   return (
-    <section className="section section--alt" id="education">
+    <section className="section" id="education">
       <div className="container">
         <Reveal>
           <SectionHeading
-            eyebrow="// 05 · EDUCATION"
+            eyebrow="// 04 · EDUCATION"
             title="Academic foundation in Computer Science and Engineering."
           />
         </Reveal>

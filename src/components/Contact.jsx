@@ -21,11 +21,11 @@ export default function Contact({ onOpenChat }) {
   };
 
   return (
-    <section className="section" id="contact">
+    <section className="section section--alt" id="contact">
       <div className="container">
         <Reveal>
           <SectionHeading
-            eyebrow="// 06 · CONTACT"
+            eyebrow="// 05 · CONTACT"
             title="Let's build intelligent software together."
           />
         </Reveal>
@@ -35,7 +35,7 @@ export default function Contact({ onOpenChat }) {
             <div>
               <h3 className="contact-box__title">Open to Internships &amp; Engineering Collaboration</h3>
               <p className="contact-box__desc">
-                Seeking AI/ML or Software Development internships where I can contribute
+                Seeking AI/ML or Full-Stack Development internships where I can contribute
                 with Python, FastAPI, machine learning pipelines, and React.js/Next.js interfaces.
               </p>
 

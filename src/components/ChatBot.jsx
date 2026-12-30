@@ -26,7 +26,7 @@ function buildBotReply(rawText) {
   if (project) return projectReply(project);
   if (/\b(project|projects|work|built|portfolio)\b/.test(text)) {
     return {
-      text: PROJECTS.map((item) => item.name + " — " + item.subtitle).join("\n\n"),
+      text: PROJECTS.map((item) => item.name).join("\n\n"),
       links: [{ label: "View Projects", href: "#projects" }],
       scrollTo: "projects",
     };
@@ -51,7 +51,9 @@ function buildBotReply(rawText) {
   }
   if (/\b(skill|skills|tech|stack|ai|ml|python|fastapi|react|next)\b/.test(text)) {
     return {
-      text: SKILL_CATEGORIES.map((item) => item.title + ": " + item.items.join(", ")).join("\n\n"),
+      text: SKILL_CATEGORIES.map(
+        (item) => item.title + ": " + item.items.map((entry) => entry.name).join(", ")
+      ).join("\n\n"),
       links: [{ label: "Technical Skills", href: "#skills" }],
       scrollTo: "skills",
     };

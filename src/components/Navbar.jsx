@@ -27,7 +27,7 @@ export default function Navbar({ activeSection, scrolled, onNavigate }) {
           <span className="navbar__monogram">{PROFILE.monogram}</span>
           <span className="navbar__brand-text">
             <span className="navbar__brand-name">{PROFILE.name}</span>
-            <span className="navbar__brand-role">AI/ML &amp; Software Dev</span>
+            <span className="navbar__brand-role">AI/ML &amp; Full-Stack Dev</span>
           </span>
         </button>
 
